@@ -1,21 +1,29 @@
 package Controller;
 
-
 import Service.AppointmentService;
-import jakarta.servlet.*;
+import Dao.DoctorDAO;
+import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.*;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.time.LocalDateTime;
+import java.time.LocalDate;
+
 @WebServlet("/appointment")
 public class AppointmentServlet extends HttpServlet {
 
-    private AppointmentService service = new AppointmentService();
+    private final AppointmentService service = new AppointmentService();
+    private final DoctorDAO doctorDAO = new DoctorDAO();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-
+        try {
+            request.setAttribute("doctors", doctorDAO.getAll());
+        } catch (Exception e) {
+            request.setAttribute("doctors", new java.util.ArrayList<>());
+        }
         request.getRequestDispatcher("/view/appointment/create.jsp")
                 .forward(request, response);
     }
@@ -25,19 +33,22 @@ public class AppointmentServlet extends HttpServlet {
             throws ServletException, IOException {
 
         try {
-            long patientId = Long.parseLong(request.getParameter("patientId"));
-            long dentistId = Long.parseLong(request.getParameter("dentistId"));
-            long roomId = Long.parseLong(request.getParameter("roomId"));
-            LocalDateTime time = LocalDateTime.parse(request.getParameter("appointmentTime"));
+            String patientName = request.getParameter("patientName");
+            String doctorName = request.getParameter("doctorName");
+            String branch = request.getParameter("branch");
+            LocalDate appointmentDate = LocalDate.parse(request.getParameter("appointmentDate"));
+            String appointmentTime = request.getParameter("appointmentTime");
+            String notes = request.getParameter("notes");
             long createdBy = 1;
 
-            service.createAppointment(patientId, dentistId, roomId, time, createdBy);
-
-            response.sendRedirect("appointment-success.jsp");
+            service.createAppointment(patientName, doctorName, branch, 
+                    appointmentDate, appointmentTime, notes, createdBy);
+            
+            response.sendRedirect("/dentalClinic/view/appointment/success.jsp");
 
         } catch (Exception e) {
             request.setAttribute("error", e.getMessage());
-            request.getRequestDispatcher("/view/create.jsp")
+            request.getRequestDispatcher("/view/appointment/create.jsp")
                     .forward(request, response);
         }
     }

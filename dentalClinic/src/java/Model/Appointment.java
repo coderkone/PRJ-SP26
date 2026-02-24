@@ -1,33 +1,40 @@
 package Model;
 
-
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 
 public class Appointment {
     private long id;
-    private long patientId;
-    private long dentistId;
-    private long roomId;
-    private LocalDateTime appointmentTime;
+    private String patientName;
+    private String doctorName;
+    private String branch;
+    private LocalDate appointmentDate;
+    private String appointmentTime;
+    private String notes;
     private String status;
     private long createdBy;
 
     public Appointment() {}
 
-    public Appointment(long patientId, long dentistId, long roomId,
-                       LocalDateTime appointmentTime, String status, long createdBy) {
-        this.patientId = patientId;
-        this.dentistId = dentistId;
-        this.roomId = roomId;
+    public Appointment(String patientName, String doctorName, String branch,
+                       LocalDate appointmentDate, String appointmentTime, 
+                       String notes, String status, long createdBy) {
+        this.patientName = patientName;
+        this.doctorName = doctorName;
+        this.branch = branch;
+        this.appointmentDate = appointmentDate;
         this.appointmentTime = appointmentTime;
+        this.notes = notes;
         this.status = status;
         this.createdBy = createdBy;
     }
 
-    public long getPatientId() { return patientId; }
-    public long getDentistId() { return dentistId; }
-    public long getRoomId() { return roomId; }
-    public LocalDateTime getAppointmentTime() { return appointmentTime; }
+    public long getId() { return id; }
+    public String getPatientName() { return patientName; }
+    public String getDoctorName() { return doctorName; }
+    public String getBranch() { return branch; }
+    public LocalDate getAppointmentDate() { return appointmentDate; }
+    public String getAppointmentTime() { return appointmentTime; }
+    public String getNotes() { return notes; }
     public String getStatus() { return status; }
     public long getCreatedBy() { return createdBy; }
 }
