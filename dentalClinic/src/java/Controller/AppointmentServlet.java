@@ -1,7 +1,7 @@
 package Controller;
 
 import Service.AppointmentService;
-import Dao.DoctorDAO;
+import Dal.DoctorDAO;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;

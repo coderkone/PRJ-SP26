@@ -1,6 +1,6 @@
 package Service;
 
-import Dao.AppointmentDAO;
+import Dal.AppointmentDAO;
 import Model.Appointment;
 import java.time.LocalDate;
 

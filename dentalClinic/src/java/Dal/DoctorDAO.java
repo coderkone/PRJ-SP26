@@ -1,4 +1,4 @@
-package Dao;
+package Dal;
 
 import Model.Doctor;
 import java.sql.Connection;

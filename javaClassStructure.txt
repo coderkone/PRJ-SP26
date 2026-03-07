@@ -1,0 +1,30 @@
+com.clinic
+│
+├── controller
+│   ├── AuthServlet
+│   ├── PatientServlet
+│   ├── AppointmentServlet
+│   ├── TreatmentServlet
+│   ├── InvoiceServlet
+│
+├── service
+│   ├── AppointmentService
+│   ├── BillingService
+│   ├── TreatmentService
+│
+├── dao
+│   ├── PatientDAO
+│   ├── AppointmentDAO
+│   ├── InvoiceDAO
+│
+├── model
+│   ├── entity
+│   ├── dto
+│
+├── utils
+│   ├── DBContext
+│   ├── ValidationUtil
+│
+└── filter
+    ├── AuthFilter
+    ├── RoleFilter

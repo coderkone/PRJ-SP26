@@ -1,4 +1,4 @@
-package Dao;
+package Dal;
 
 import Model.Appointment;
 import java.sql.Connection;

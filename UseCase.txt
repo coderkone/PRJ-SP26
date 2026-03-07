@@ -1,0 +1,86 @@
+I. Phân tích Actor & Use Case
+1️⃣ Actor
+1. Receptionist (Lễ tân)
+
+Tạo hồ sơ bệnh nhân
+
+Đặt lịch khám
+
+Cập nhật lịch hẹn
+
+Check-in bệnh nhân
+
+Tạo hóa đơn
+
+2. Dentist (Bác sĩ)
+
+Xem lịch làm việc
+
+Xem hồ sơ bệnh nhân
+
+Cập nhật chẩn đoán
+
+Tạo kế hoạch điều trị
+
+Cập nhật trạng thái điều trị
+
+3. Admin
+
+Quản lý user (role, phân quyền)
+
+Quản lý dịch vụ
+
+Quản lý phòng
+
+Xem báo cáo doanh thu
+
+4. Patient (nếu có portal)
+
+Đăng ký tài khoản
+
+Xem lịch hẹn
+
+Đặt / hủy lịch
+
+2️⃣ Use Case chi tiết
+A. Quản lý bệnh nhân
+
+Create Patient
+
+Update Patient
+
+View Patient History
+
+B. Quản lý lịch hẹn
+
+Create Appointment
+
+Reschedule Appointment
+
+Cancel Appointment
+
+Check-in
+
+C. Điều trị
+
+Create Medical Record
+
+Add Treatment
+
+Update Treatment Status
+
+D. Thanh toán
+
+Generate Invoice
+
+Record Payment
+
+Print Invoice
+
+E. Quản trị
+
+Manage Users
+
+Manage Services
+
+View Reports
