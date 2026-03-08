@@ -87,25 +87,25 @@
             }
         </style>
     </head>
-    <body>
-        <div class="login-container">
-            <h2>Đăng nhập hệ thống</h2>
-            <form action="${pageContext.request.contextPath}/login" method="POST">
-                <div class="form-group">
-                    <label for="txtUsername">Tên đăng nhập</label>
-                    <input type="text" name="username" id="txtUsername" required/>
+        <body>
+            <div class="login-container">
+                <h2>Đăng nhập hệ thống</h2>
+                <form action="${pageContext.request.contextPath}/login" method="POST">
+                    <div class="form-group">
+                        <label for="txtUsername">Tên đăng nhập</label>
+                        <input type="text" name="username" id="txtUsername" required/>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="txtPassword">Mật khẩu</label>
+                        <input type="password" name="password" id="txtPassword" required/>
+                    </div>
+
+                    <input type="submit" id="btnLogin" value="Đăng nhập"/>
+                </form>
+                <div class="footer-text">
+                    © 2025 - Secure Login Page
                 </div>
-                
-                <div class="form-group">
-                    <label for="txtPassword">Mật khẩu</label>
-                    <input type="password" name="password" id="txtPassword" required/>
-                </div>
-                
-                <input type="submit" id="btnLogin" value="Đăng nhập"/>
-            </form>
-            <div class="footer-text">
-                © 2025 - Secure Login Page
             </div>
-        </div>
-    </body>
+        </body>
 </html>

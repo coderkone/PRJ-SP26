@@ -10,37 +10,32 @@ public class UserDAO {
 
     public User get(String username, String passwordHash) throws Exception {
 
-        Connection conn = DBContext.getConnection();
+       String sql = "SELECT id, username, password_hash, role, status "
+           + "FROM Users "
+           + "WHERE username = ? "
+           + "AND password_hash = ? "
+           + "AND status = 'ACTIVE'";
 
-        String sql = """
-                     SELECT id, username, password_hash, role, status
-                     FROM Users
-                     WHERE username = ? 
-                     AND password_hash = ?
-                     AND status = 'ACTIVE'
-                     """;
+        try (Connection conn = DBContext.getConnection();
+             PreparedStatement stm = conn.prepareStatement(sql)) {
 
-        PreparedStatement stm = conn.prepareStatement(sql);
-        stm.setString(1, username);
-        stm.setString(2, passwordHash);
+            stm.setString(1, username);
+            stm.setString(2, passwordHash);
 
-        ResultSet rs = stm.executeQuery();
+            ResultSet rs = stm.executeQuery();
 
-        if (rs.next()) {
-            User user = new User();
+            if (rs.next()) {
+                User user = new User();
 
-            user.setUserId(rs.getLong("id"));
-            user.setUsername(rs.getString("username"));
-            user.setPassword(rs.getString("password_hash"));
-            user.setRoleId(rs.getString("role"));
-            user.setStatus(rs.getString("status"));
-            user.setCreatedAt(rs.getTimestamp("created_at"));
+                user.setUserId(rs.getInt("id"));
+                user.setUsername(rs.getString("username"));
+                user.setPassword(rs.getString("password_hash"));
+                user.setRoleId(rs.getInt("role"));
 
-            conn.close();
-            return user;
+                return user;
+            }
         }
 
-        conn.close();
         return null;
     }
 }

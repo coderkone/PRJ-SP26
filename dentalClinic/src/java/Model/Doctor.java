@@ -1,8 +1,8 @@
 package Model;
 
 public class Doctor {
-    private long id;
-    private String name;
+    private final long id;
+    private final String name;
     private String specialization;
 
     public Doctor(long id, String name) {

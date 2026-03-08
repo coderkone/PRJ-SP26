@@ -1,33 +1,43 @@
 package Model;
 
+import java.sql.Date;
 
 public class Patient {
 
-    private int patientId;
+    private int id;
     private String fullName;
+    private String gender;
     private String phone;
     private String email;
     private String address;
-    private String gender;
+    private Date dateOfBirth;
 
     public Patient() {
     }
 
-    public Patient(int patientId, String fullName, String phone, String email, String address, String gender) {
-        this.patientId = patientId;
+    public Patient(String fullName, String gender, String phone, String email, String address) {
         this.fullName = fullName;
+        this.gender = gender;
         this.phone = phone;
         this.email = email;
         this.address = address;
+    }
+
+    public Patient(String fullName, String gender, String phone, String email, String address, Date dateOfBirth) {
+        this.fullName = fullName;
         this.gender = gender;
+        this.phone = phone;
+        this.email = email;
+        this.address = address;
+        this.dateOfBirth = dateOfBirth;
     }
 
-    public int getPatientId() {
-        return patientId;
+    public int getId() {
+        return id;
     }
 
-    public void setPatientId(int patientId) {
-        this.patientId = patientId;
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getFullName() {
@@ -68,5 +78,13 @@ public class Patient {
 
     public void setGender(String gender) {
         this.gender = gender;
+    }
+
+    public Date getDateOfBirth() {
+        return dateOfBirth;
+    }
+
+    public void setDateOfBirth(Date dateOfBirth) {
+        this.dateOfBirth = dateOfBirth;
     }
 }

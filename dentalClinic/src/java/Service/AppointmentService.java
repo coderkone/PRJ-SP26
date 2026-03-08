@@ -9,8 +9,8 @@ public class AppointmentService {
     private final AppointmentDAO dao = new AppointmentDAO();
 
     public void createAppointment(String patientName, String doctorName, String branch,
-                                  LocalDate appointmentDate, String appointmentTime,
-                                  String notes, long createdBy) throws Exception {
+            LocalDate appointmentDate, String appointmentTime,
+            String notes, long createdBy) throws Exception {
 
         if (patientName == null || patientName.trim().isEmpty()) {
             throw new IllegalArgumentException("Patient name is required");
@@ -25,7 +25,7 @@ public class AppointmentService {
         Appointment appointment = new Appointment(
                 patientName.trim(),
                 doctorName.trim(),
-                branch,
+                branch.trim(),
                 appointmentDate,
                 appointmentTime,
                 notes != null ? notes.trim() : "",
