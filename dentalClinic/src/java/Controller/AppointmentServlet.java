@@ -78,11 +78,25 @@ public class AppointmentServlet extends HttpServlet {
             service.createAppointment(patientName, doctorName, branch, 
                     appointmentDate, appointmentTime, notes, createdBy);
             
-            response.sendRedirect(request.getContextPath() + "/dentalClinic/view/appointment/success.jsp");
+            // Set success message and forward back to create.jsp
+            request.setAttribute("success", "Đặt lịch hẹn thành công! Chúng tôi sẽ liên hệ lại với bạn sớm.");
+            try {
+                request.setAttribute("doctors", doctorDAO.getAll());
+            } catch (Exception e) {
+                request.setAttribute("doctors", new java.util.ArrayList<>());
+            }
+            request.setAttribute("currentUser", user);
+            request.getRequestDispatcher("/view/appointment/create.jsp")
+                    .forward(request, response);
 
         } catch (Exception e) {
             request.setAttribute("error", e.getMessage());
             request.setAttribute("currentUser", user);
+            try {
+                request.setAttribute("doctors", doctorDAO.getAll());
+            } catch (Exception ex) {
+                request.setAttribute("doctors", new java.util.ArrayList<>());
+            }
             request.getRequestDispatcher("/view/appointment/create.jsp")
                     .forward(request, response);
         }

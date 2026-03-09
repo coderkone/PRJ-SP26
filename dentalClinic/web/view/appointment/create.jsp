@@ -1,194 +1,386 @@
-<%@ page contentType="text/html;charset=UTF-8" %>
-<%@ page import="java.util.List" %>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="Model.User" %>
 <%@ page import="Model.Doctor" %>
-<html>
+<%@ page import="java.util.List" %>
+<%
+    User user = (User) session.getAttribute("user");
+%>
+<!DOCTYPE html>
+<html lang="vi">
 <head>
-    <title>Đặt Lịch Khám</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nha Khoa Kim - Tạo Lịch Hẹn</title>
     <style>
-        * { margin: 0; padding: 0; }
-        body {
-            background: linear-gradient(135deg, #2d2054 0%, #1a0f2e 100%);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            min-height: 100vh;
-            padding: 20px;
-        }
-        .container {
-            max-width: 900px;
-            margin: 30px auto;
-            text-align: center;
-        }
-        .logo { color: #fff; font-size: 28px; margin-bottom: 30px; font-weight: bold; }
-        .content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-            margin-bottom: 30px;
-        }
-        .section { text-align: left; }
-        .section h3 {
-            color: #fff;
-            margin-bottom: 15px;
-            font-size: 16px;
-            text-transform: uppercase;
-        }
-        input, select, textarea {
-            width: 100%;
-            padding: 12px;
-            margin-bottom: 12px;
-            border: none;
-            border-radius: 25px;
-            font-size: 14px;
+        * {
+            margin: 0;
+            padding: 0;
             box-sizing: border-box;
         }
-        input, select { background: #fff; color: #333; }
-        textarea {
-            background: #fff;
-            color: #333;
-            border-radius: 15px;
-            grid-column: 1 / -1;
-            resize: vertical;
-            min-height: 80px;
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
-        .time-options {
+        
+        /* Main Content */
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            max-width: 700px;
+            width: 100%;
+            padding: 50px;
+            overflow: auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 32px;
+            font-weight: 700;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .alert {
+            background: #ffebee;
+            border: 1px solid #ef5350;
+            color: #c62828;
+            padding: 12px 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 25px;
+            justify-content: center;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .radio-option input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        
+        .radio-option label {
+            cursor: pointer;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .form-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="time"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        input[type="date"]:focus,
+        input[type="time"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #0066cc;
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .captcha-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 25px 0;
+            padding: 15px;
+            background: #f5f5f5;
+            border-radius: 4px;
+        }
+        
+        .captcha-checkbox {
+            display: flex;
+            align-items: center;
             gap: 10px;
-            margin-bottom: 12px;
         }
-        .btn-time {
-            padding: 10px;
-            background: #ccc;
-            border: none;
-            border-radius: 20px;
+        
+        .captcha-checkbox input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
             cursor: pointer;
-            font-weight: bold;
-            transition: 0.3s;
         }
-        .btn-time.active {
-            background: #5a7ba3;
-            color: #fff;
+        
+        .captcha-text {
+            font-size: 12px;
+            color: #666;
         }
-        .time-slots {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 8px;
-            margin-bottom: 12px;
+        
+        .captcha-logo {
+            margin-left: auto;
+            text-align: right;
         }
-        .btn-slot {
-            padding: 8px;
-            background: #ccc;
+        
+        .captcha-logo small {
+            color: #999;
+            font-size: 11px;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: #d32f2f;
+            color: white;
             border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 13px;
-        }
-        .btn-slot.selected {
-            background: #5a7ba3;
-            color: #fff;
-        }
-        .btn-submit {
-            background: #9b8db8;
-            color: #fff;
-            padding: 15px 40px;
+            border-radius: 4px;
             font-size: 16px;
-            font-weight: bold;
+            font-weight: 600;
             cursor: pointer;
-            width: 260px;
-            border: none;
-            border-radius: 25px;
-            transition: 0.3s;
-            grid-column: 1 / -1;
+            transition: background 0.3s;
+            margin-top: 20px;
         }
-        .btn-submit:hover { background: #8073a0; }
-        .error {
-            color: #ff6b6b;
-            background: #fff;
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 20px;
+        
+        .submit-btn:hover {
+            background: #b71c1c;
+        }
+        
+        .submit-btn:active {
+            transform: translateY(1px);
+        }
+        
+        .error-message {
+            color: #d32f2f;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+        
+        .success-message {
+            color: #388e3c;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+        }
+        
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+                height: auto;
+                padding: 15px 0;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                gap: 10px;
+                width: 100%;
+                text-align: center;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 30px 20px;
+            }
+            
+            .section-title {
+                font-size: 24px;
+            }
         }
     </style>
 </head>
 <body>
+    <!-- Include Header -->
+    <%@ include file="/header.jsp" %>
 
-<div class="container">
-    <div class="logo">Vinalign</div>
-    
-    <% if (request.getAttribute("error") != null) { %>
-        <div class="error">⚠️ ${error}</div>
-    <% } %>
-    
-    <form method="post" action="/dentalClinic/appointment">
-        <div class="content">
-            <div class="section">
-                <h3>Thông Tin Khách Hàng</h3>
-                <input type="text" name="patientName" placeholder="Họ tên" required/>
-                <select name="branch" required>
-                    <option value="">-- Chọn chi nhánh --</option>
-                    <option value="Hà Nội">Hà Nội</option>
-                    <option value="TP Hồ Chí Minh">TP Hồ Chí Minh</option>
-                    <option value="Đà Nẵng">Đà Nẵng</option>
-                    <option value="Cần Thơ">Cần Thơ</option>
-                </select>
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <div class="section-title">ĐẶT LỊCH HẸN</div>
+            <div class="section-subtitle">
+                Vui lòng để lại thông tin, nhu cầu của quý khách.<br>
+               
             </div>
+
+            <% if (request.getAttribute("error") != null) { %>
+                <div class="alert"><%= request.getAttribute("error") %></div>
+            <% } %>
             
-            <div class="section">
-                <h3>Chọn Chi Nhánh & Bác Sĩ</h3>
-                <select name="doctorName" required>
-                    <option value="">-- Chọn bác sĩ --</option>
-                    <%
-                        List<Doctor> doctors = (List<Doctor>) request.getAttribute("doctors");
-                        if (doctors != null) {
-                            for (Doctor doctor : doctors) {
-                    %>
-                    <option value="<%= doctor.getName() %>"><%= doctor.getName() %></option>
-                    <%
-                            }
-                        }
-                    %>
-                </select>
-            </div>
-            
-            <div class="section">
-                <h3>Ngày Đến Khám</h3>
-                <input type="date" name="appointmentDate" required/>
-            </div>
-            
-            <div class="section">
-                <h3>Giờ Đến Khám</h3>
-                <div class="time-options">
-                    <button type="button" class="btn-time active" onclick="selectShift(this, 'Sáng')">Sáng</button>
-                    <button type="button" class="btn-time" onclick="selectShift(this, 'Chiều')">Chiều</button>
+            <% if (request.getAttribute("success") != null) { %>
+                <div class="alert" style="background: #e8f5e9; border-color: #4caf50; color: #2e7d32;">
+                    <%= request.getAttribute("success") %>
                 </div>
-                <div class="time-slots">
-                    <button type="button" class="btn-slot" onclick="selectTime(this, '08:30')">08:30</button>
-                    <button type="button" class="btn-slot" onclick="selectTime(this, '09:00')">09:00</button>
-                    <button type="button" class="btn-slot" onclick="selectTime(this, '09:30')">09:30</button>
-                    <button type="button" class="btn-slot" onclick="selectTime(this, '10:00')">10:00</button>
-                    <button type="button" class="btn-slot" onclick="selectTime(this, '10:30')">10:30</button>
-                    <button type="button" class="btn-slot" onclick="selectTime(this, '11:00')">11:00</button>
+            <% } %>
+
+            <form action="<%= request.getContextPath() %>/appointment" method="POST">
+                <!-- Gender Selection -->
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="male" name="gender" value="male" checked>
+                        <label for="male">Anh</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="female" name="gender" value="female">
+                        <label for="female">Chị</label>
+                    </div>
                 </div>
-                <input type="hidden" name="appointmentTime" id="appointmentTime" required/>
-            </div>
-        </div>
-        
-        <textarea name="notes" placeholder="Để lại lời nhắn"></textarea>
-        
-        <button type="submit" class="btn-submit">ĐẶT LỊCH</button>
-    </form>
+
+                <!-- Form Fields -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="patientName">Họ và Tên</label>
+                        <input type="text" id="patientName" name="patientName" required placeholder="Nhập họ và tên">
+                        <% if (request.getAttribute("nameError") != null) { %>
+                            <div class="error-message"><%= request.getAttribute("nameError") %></div>
+                        <% } %>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Số Điện Thoại</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="Nhập số điện thoại" pattern="[0-9]{10}">
+                        <% if (request.getAttribute("phoneError") != null) { %>
+                            <div class="error-message"><%= request.getAttribute("phoneError") %></div>
+                        <% } %>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="doctorName">Bác Sĩ</label>
+                        <% if (request.getAttribute("doctorError") != null) { %>
+                            <div class="error-message"><%= request.getAttribute("doctorError") %></div>
+                        <% } %>
+                        <select id="doctorName" name="doctorName" required>
+                            <option value="">-- Chọn bác sĩ --</option>
+                            <%
+                                List<Doctor> doctors = (List<Doctor>) request.getAttribute("doctors");
+                                if (doctors != null && doctors.size() > 0) {
+                                    for (Doctor doctor : doctors) {
+                            %>
+                            <option value="<%= doctor.getName() %>"><%= doctor.getName() %></option>
+                            <%
+                                    }
+                                }
+                            %>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="branch">Chi Nhánh</label>
+                        <input type="text" id="branch" name="branch" required placeholder="Nhập chi nhánh">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="appointmentDate">Ngày Hẹn</label>
+                        <input type="date" id="appointmentDate" name="appointmentDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="appointmentTime">Giờ Hẹn</label>
+                        <input type="time" id="appointmentTime" name="appointmentTime" required>
+                    </div>
+                </div>
+
+                <div class="form-row full">
+                    <div class="form-group">
+                        <label for="notes">Ghi Chú (nếu có)</label>
+                        <textarea id="notes" name="notes" placeholder="Nhập ghi chú của bạn..."></textarea>
+                <!-- CAPTCHA -->
+                <div class="captcha-container">
+                    <div class="captcha-checkbox">
+                        <input type="checkbox" id="captcha" required>
+                        <div>
+                            <label for="captcha" style="margin: 0;">Tôi không phải là người máy</label>
+                            <div class="captcha-text">reCAPTCHA</div>
+                        </div>
+                    </div>
+                    <div class="captcha-logo">
+                        <small>Bảo mật - Điều khoản</small>
+                    </div>
+                </div>
 </div>
 
-<script>
-    function selectShift(btn, shift) {
-        document.querySelectorAll('.btn-time').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-    }
-    
-    function selectTime(btn, time) {
-        document.querySelectorAll('.btn-slot').forEach(b => b.classList.remove('selected'));
-        btn.classList.add('selected');
-        document.getElementById('appointmentTime').value = time;
-    }
-</script>
+            
+                
+                <!-- Submit Button -->
+                <button type="submit" class="submit-btn">ĐĂNG KỲ</button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Nha Khoa Kim. Tất cả quyền được bảo lưu.</p>
+    </footer>
 </body>
 </html>

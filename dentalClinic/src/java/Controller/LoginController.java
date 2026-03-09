@@ -19,14 +19,14 @@ public class LoginController extends HttpServlet {
 protected void doPost(HttpServletRequest req, HttpServletResponse resp)
         throws ServletException, IOException {
 
-    String username = req.getParameter("username");
+    String email = req.getParameter("email");
     String password = req.getParameter("password");
 
     UserDAO udao = new UserDAO();
     User u = null;
 
     try {
-        u = udao.get(username, password);
+        u = udao.get(email, password);
     } catch (Exception ex) {
         Logger.getLogger(LoginController.class.getName()).log(Level.SEVERE, null, ex);
     }
@@ -37,7 +37,7 @@ protected void doPost(HttpServletRequest req, HttpServletResponse resp)
         session.setMaxInactiveInterval(30 * 60);
 
         resp.sendRedirect(req.getContextPath() + "/home");
-        return;   
+        return;   // rất quan trọng
     }
 
     req.setAttribute("message", "Login Failed!");

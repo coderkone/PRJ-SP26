@@ -50,7 +50,7 @@
 <body>
 
 <div class="container">
-    <div class="logo">Vinalign</div>
+    <div class="logo">NKT$</div>
     
     <div class="success-box">
         <h2>✅ Đặt Lịch Thành Công!</h2>

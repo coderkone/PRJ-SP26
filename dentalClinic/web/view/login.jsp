@@ -92,8 +92,8 @@
                 <h2>Đăng nhập hệ thống</h2>
                 <form action="${pageContext.request.contextPath}/login" method="POST">
                     <div class="form-group">
-                        <label for="txtUsername">Tên đăng nhập</label>
-                        <input type="text" name="username" id="txtUsername" required/>
+                        <label for="txtEmail">Email</label>
+                        <input type="email" name="email" id="txtEmail" required/>
                     </div>
 
                     <div class="form-group">
