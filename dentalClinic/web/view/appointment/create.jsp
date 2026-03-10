@@ -283,17 +283,7 @@
             <% } %>
 
             <form action="<%= request.getContextPath() %>/appointment" method="POST">
-                <!-- Gender Selection -->
-                <div class="radio-group">
-                    <div class="radio-option">
-                        <input type="radio" id="male" name="gender" value="male" checked>
-                        <label for="male">Anh</label>
-                    </div>
-                    <div class="radio-option">
-                        <input type="radio" id="female" name="gender" value="female">
-                        <label for="female">Chị</label>
-                    </div>
-                </div>
+                
 
                 <!-- Form Fields -->
                 <div class="form-row">
