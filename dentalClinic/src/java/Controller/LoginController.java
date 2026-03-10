@@ -19,7 +19,7 @@ public class LoginController extends HttpServlet {
 protected void doPost(HttpServletRequest req, HttpServletResponse resp)
         throws ServletException, IOException {
 
-    String email = req.getParameter("email");
+    String email = req.getParameter("username");
     String password = req.getParameter("password");
 
     UserDAO udao = new UserDAO();

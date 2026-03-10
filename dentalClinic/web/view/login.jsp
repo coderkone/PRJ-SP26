@@ -92,13 +92,13 @@
                 <h2>Đăng nhập hệ thống</h2>
                 <form action="${pageContext.request.contextPath}/login" method="POST">
                     <div class="form-group">
-                        <label for="txtEmail">Email</label>
-                        <input type="email" name="email" id="txtEmail" required/>
+                        <label for="usernametxt">userName</label>
+                        <input type="text" name="username" id="usernametxt" required/>
                     </div>
 
                     <div class="form-group">
                         <label for="txtPassword">Mật khẩu</label>
-                        <input type="password" name="password" id="txtPassword" required/>
+                        <input type="text" name="password" id="txtPassword" required/>
                     </div>
 
                     <input type="submit" id="btnLogin" value="Đăng nhập"/>

@@ -10,10 +10,10 @@ public class UserDAO {
 
     public User get(String email, String passwordHash) throws Exception {
 
-       String sql = "SELECT id, username, email, password_hash, role, status "
+       String sql = "SELECT id, username, email, password, role, status "
            + "FROM Users "
            + "WHERE email = ? "
-           + "AND password_hash = ? "
+           + "AND password = ? "
            + "AND status = 'ACTIVE'";
 
         try (Connection conn = DBContext.getConnection();
@@ -30,7 +30,7 @@ public class UserDAO {
                 user.setUserId(rs.getInt("id"));
                 user.setUsername(rs.getString("username"));
                 user.setEmail(rs.getString("email"));
-                user.setPassword(rs.getString("password_hash"));
+                user.setPassword(rs.getString("password"));
                 user.setRoleId(rs.getInt("role"));
 
                 return user;
