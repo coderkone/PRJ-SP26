@@ -111,7 +111,7 @@
     <!-- Main Content -->
     <main>
         <div class="container">
-            <h1>Chào Mừng Đến Nha Khoa Kim</h1>
+            <h1>Chào Mừng Đến Nha Khoa TEAM$</h1>
             <p>
                 Chúng tôi cung cấp dịch vụ điều trị nha khoa tốt nhất với đội ngũ bác sĩ chuyên nghiệp 
                 và trang thiết bị hiện đại. Hãy đặt lịch hẹn để khám và điều trị với chúng tôi.

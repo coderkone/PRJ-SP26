@@ -143,11 +143,11 @@
 <body>
 <header>
     <nav>
-        <div class="logo">Nha Khoa Kim</div>
+        <div class="logo">Nha Khoa TEAM4</div>
         <ul class="nav-links">
             <li><a href="<%= request.getContextPath() %>/home">Trang Chủ</a></li>
-            <li><a href="#services">Dịch Vụ</a></li>
-            <li><a href="#doctors">Bác Sĩ</a></li>
+            <li><a href="<%= request.getContextPath() %>/services">Dịch Vụ</a></li>
+            <li><a href="<%= request.getContextPath() %>/doctors">Bác Sĩ</a></li>
             <li><a href="#about">Về Chúng Tôi</a></li>
         </ul>
         <div class="nav-actions">
