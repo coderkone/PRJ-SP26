@@ -232,19 +232,6 @@
         }
         
         @media (max-width: 600px) {
-            nav {
-                flex-direction: column;
-                height: auto;
-                padding: 15px 0;
-            }
-            
-            .nav-links {
-                flex-direction: column;
-                gap: 10px;
-                width: 100%;
-                text-align: center;
-            }
-            
             .form-row {
                 grid-template-columns: 1fr;
             }
@@ -261,7 +248,7 @@
 </head>
 <body>
     <!-- Include Header -->
-    <%@ include file="/header.jsp" %>
+    <%@ include file="/view/header.jsp" %>
 
     <!-- Main Content -->
     <main>
