@@ -1,23 +1,28 @@
 package Model;
 
+import java.math.BigDecimal;
 
 public class Service {
 
     private int serviceId;
-    private String serviceName;
-    private double price;
+    private String name;
+    private BigDecimal price;
     private String description;
-    private int duration;
 
     public Service() {
     }
 
-    public Service(int serviceId, String serviceName, double price, String description, int duration) {
+    public Service(int serviceId, String name, BigDecimal price) {
         this.serviceId = serviceId;
-        this.serviceName = serviceName;
+        this.name = name;
+        this.price = price;
+    }
+
+    public Service(int serviceId, String name, BigDecimal price, String description) {
+        this.serviceId = serviceId;
+        this.name = name;
         this.price = price;
         this.description = description;
-        this.duration = duration;
     }
 
     public int getServiceId() {
@@ -28,19 +33,19 @@ public class Service {
         this.serviceId = serviceId;
     }
 
-    public String getServiceName() {
-        return serviceName;
+    public String getName() {
+        return name;
     }
 
-    public void setServiceName(String serviceName) {
-        this.serviceName = serviceName;
+    public void setName(String name) {
+        this.name = name;
     }
 
-    public double getPrice() {
+    public BigDecimal getPrice() {
         return price;
     }
 
-    public void setPrice(double price) {
+    public void setPrice(BigDecimal price) {
         this.price = price;
     }
 
@@ -50,13 +55,5 @@ public class Service {
 
     public void setDescription(String description) {
         this.description = description;
-    }
-
-    public int getDuration() {
-        return duration;
-    }
-
-    public void setDuration(int duration) {
-        this.duration = duration;
     }
 }

@@ -21,10 +21,10 @@
                 <% if (user != null) { %>
                     <div class="user-info">
                         <span>Xin chào, <%= user.getUsername() %></span>
-                        <a href="logout" class="logout-btn">Đăng Xuất</a>
+                        <a href="${pageContext.request.contextPath}/logout" class="logout-btn">Đăng Xuất</a>
                     </div>
                 <% } else { %>
-                    <a href="login" class="btn-book">Đăng Nhập</a>
+                    <a href="<%= request.getContextPath() %>/login" class="btn-book">Đăng Nhập</a>
                 <% } %>
             </div>
         </nav>

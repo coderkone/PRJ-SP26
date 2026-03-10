@@ -1,111 +1,139 @@
-<%-- 
-    Document   : login
-    Created on : Oct 18, 2025, 11:09:21 AM
-    Author     : sonnt
---%>
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt" %>
+
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>Login Page</title>
-        <style>
-            body {
-                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-                background: linear-gradient(135deg, #6a11cb, #2575fc);
-                height: 100vh;
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                margin: 0;
-            }
-            .login-container {
-                background-color: white;
-                padding: 40px 35px;
-                border-radius: 15px;
-                box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
-                width: 350px;
-                text-align: center;
-                transition: all 0.3s ease;
-            }
-            .login-container:hover {
-                transform: translateY(-3px);
-                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
-            }
-            h2 {
-                margin-bottom: 25px;
-                color: #333;
-            }
-            .form-group {
-                margin-bottom: 20px;
-                text-align: left;
-            }
-            label {
-                display: block;
-                font-weight: bold;
-                color: #555;
-                margin-bottom: 5px;
-            }
-            input[type="text"],
-            input[type="password"] {
-                width: 100%;
-                padding: 10px 12px;
-                border: 1px solid #ccc;
-                border-radius: 8px;
-                font-size: 14px;
-                box-sizing: border-box;
-                transition: border-color 0.3s;
-            }
-            input[type="text"]:focus,
-            input[type="password"]:focus {
-                outline: none;
-                border-color: #2575fc;
-                box-shadow: 0 0 5px rgba(37, 117, 252, 0.3);
-            }
-            #btnLogin {
-                width: 100%;
-                padding: 10px 0;
-                background: linear-gradient(90deg, #2575fc, #6a11cb);
-                color: white;
-                font-size: 16px;
-                font-weight: bold;
-                border: none;
-                border-radius: 8px;
-                cursor: pointer;
-                transition: background 0.3s ease, transform 0.1s;
-            }
-            #btnLogin:hover {
-                background: linear-gradient(90deg, #6a11cb, #2575fc);
-            }
-            #btnLogin:active {
-                transform: scale(0.98);
-            }
-            .footer-text {
-                margin-top: 15px;
-                font-size: 13px;
-                color: #777;
-            }
-        </style>
-    </head>
-        <body>
-            <div class="login-container">
-                <h2>Đăng nhập hệ thống</h2>
-                <form action="${pageContext.request.contextPath}/login" method="POST">
-                    <div class="form-group">
-                        <label for="usernametxt">userName</label>
-                        <input type="text" name="username" id="usernametxt" required/>
-                    </div>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Dental Clinic Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 450px;
+            width: 100%;
+            padding: 40px;
+        }
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .login-header h1 {
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .login-header p {
+            color: #666;
+            margin-bottom: 0;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        .form-group input {
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            padding: 10px 15px;
+            font-size: 14px;
+        }
+        .form-group input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        .btn-login {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            padding: 12px;
+            border-radius: 5px;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: transform 0.2s;
+        }
+        .btn-login:hover {
+            transform: translateY(-2px);
+            color: white;
+        }
+        .alert {
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .demo-info {
+            background-color: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+        .demo-info h6 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        .demo-info p {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <h1>🦷 Dental Clinic</h1>
+            <p>Management System</p>
+        </div>
 
-                    <div class="form-group">
-                        <label for="txtPassword">Mật khẩu</label>
-                        <input type="text" name="password" id="txtPassword" required/>
-                    </div>
-
-                    <input type="submit" id="btnLogin" value="Đăng nhập"/>
-                </form>
-                <div class="footer-text">
-                    © 2025 - Secure Login Page
-                </div>
+        <c:if test="${error != null}">
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <strong>Error!</strong> ${error}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
-        </body>
+        </c:if>
+
+        <form method="POST" action="${pageContext.request.contextPath}/login">
+            <input type="hidden" name="action" value="login">
+            
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" class="form-control" id="username" name="username" 
+                       placeholder="Enter your username" required autofocus>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" class="form-control" id="password" name="password" 
+                       placeholder="Enter your password" required>
+            </div>
+
+            <button type="submit" class="btn btn-login">Login</button>
+        </form>
+
+        <div class="demo-info">
+            <h6>Demo Credentials</h6>
+            <p><strong>Admin:</strong> admin / Admin@123</p>
+            <p><strong>Receptionist:</strong> receptionist1 / Receptionist@123</p>
+            <p><strong>Dentist:</strong> dentist1 / Dentist@123</p>
+            <p><strong>Patient:</strong> patient1 / Patient@123</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
 </html>

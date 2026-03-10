@@ -4,27 +4,29 @@ import java.sql.Date;
 
 public class Patient {
 
-    private int id;
-    private String fullName;
+    private int patientId;
+    private String name;
     private String gender;
     private String phone;
     private String email;
     private String address;
     private Date dateOfBirth;
+    private Date createdAt;
+    private Date updatedAt;
 
     public Patient() {
     }
 
-    public Patient(String fullName, String gender, String phone, String email, String address) {
-        this.fullName = fullName;
+    public Patient(String name, String gender, String phone, String email, String address) {
+        this.name = name;
         this.gender = gender;
         this.phone = phone;
         this.email = email;
         this.address = address;
     }
 
-    public Patient(String fullName, String gender, String phone, String email, String address, Date dateOfBirth) {
-        this.fullName = fullName;
+    public Patient(String name, String gender, String phone, String email, String address, Date dateOfBirth) {
+        this.name = name;
         this.gender = gender;
         this.phone = phone;
         this.email = email;
@@ -32,20 +34,20 @@ public class Patient {
         this.dateOfBirth = dateOfBirth;
     }
 
-    public int getId() {
-        return id;
+    public int getPatientId() {
+        return patientId;
     }
 
-    public void setId(int id) {
-        this.id = id;
+    public void setPatientId(int patientId) {
+        this.patientId = patientId;
     }
 
-    public String getFullName() {
-        return fullName;
+    public String getName() {
+        return name;
     }
 
-    public void setFullName(String fullName) {
-        this.fullName = fullName;
+    public void setName(String name) {
+        this.name = name;
     }
 
     public String getPhone() {
@@ -86,5 +88,21 @@ public class Patient {
 
     public void setDateOfBirth(Date dateOfBirth) {
         this.dateOfBirth = dateOfBirth;
+    }
+
+    public Date getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(Date createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public Date getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(Date updatedAt) {
+        this.updatedAt = updatedAt;
     }
 }

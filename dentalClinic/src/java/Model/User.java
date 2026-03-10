@@ -7,17 +7,17 @@ public class User {
     private String username;
     private String email;
     private String password;
-    private int roleId;
+    private String role;
 
     public User() {
     }
 
-    public User(int userId, String username, String email, String password, int roleId) {
+    public User(int userId, String username, String email, String password, String role) {
         this.userId = userId;
         this.username = username;
         this.email = email;
         this.password = password;
-        this.roleId = roleId;
+        this.role = role;
     }
 
     public int getUserId() {
@@ -52,11 +52,11 @@ public class User {
         this.password = password;
     }
 
-    public int getRoleId() {
-        return roleId;
+    public String getRole() {
+        return role;
     }
 
-    public void setRoleId(int roleId) {
-        this.roleId = roleId;
+    public void setRole(String role) {
+        this.role = role;
     }
 }

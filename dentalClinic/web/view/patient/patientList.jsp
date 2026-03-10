@@ -12,8 +12,8 @@
 
 <c:forEach var="p" items="${patients}">
 <tr>
-<td>${p.id}</td>
-<td>${p.fullName}</td>
+<td>${p.patientId}</td>
+<td>${p.name}</td>
 <td>${p.phone}</td>
 <td>
-<a href="patients?action=view&id=${p.id}">View</
+<a href="patients?action=view&id=${p.patientId}">View</

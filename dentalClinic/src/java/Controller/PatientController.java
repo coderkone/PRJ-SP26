@@ -89,14 +89,14 @@ public class PatientController extends HttpServlet {
         }
 
         try {
-            String fullName = req.getParameter("fullName");
+            String name = req.getParameter("name");
             String gender = req.getParameter("gender");
             String phone = req.getParameter("phone");
             String email = req.getParameter("email");
             String address = req.getParameter("address");
             Date dob = Date.valueOf(req.getParameter("dob"));
 
-            Patient p = new Patient(fullName, gender, phone, email, address, dob);
+            Patient p = new Patient(name, gender, phone, email, address, dob);
             PatientDAO dao = new PatientDAO();
             dao.insertPatient(p);
             resp.sendRedirect(req.getContextPath() + "/patients");

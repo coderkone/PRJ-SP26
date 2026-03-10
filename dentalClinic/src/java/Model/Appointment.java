@@ -1,51 +1,57 @@
 package Model;
 
-import java.time.LocalDate;
+import java.sql.Date;
+import java.sql.Time;
 
 public class Appointment {
 
-    private long id;
-    private String patientName;
-    private String doctorName;
-    private String branch;
-    private LocalDate appointmentDate;
-    private String appointmentTime;
+    private int appointmentId;
+    private int patientId;
+    private int dentistId;
+    private int roomId;
+    private int serviceId;
+    private Date appointmentDate;
+    private Time appointmentTime;
     private String notes;
     private String status;
-    private long createdBy;
+    private Date createdAt;
+    private Date updatedAt;
 
     public Appointment() {}
 
-    public Appointment(String patientName, String doctorName, String branch,
-                       LocalDate appointmentDate, String appointmentTime,
-                       String notes, String status, long createdBy) {
-        this.patientName = patientName;
-        this.doctorName = doctorName;
-        this.branch = branch;
+    public Appointment(int patientId, int dentistId, int roomId, int serviceId,
+                       Date appointmentDate, Time appointmentTime,
+                       String notes, String status) {
+        this.patientId = patientId;
+        this.dentistId = dentistId;
+        this.roomId = roomId;
+        this.serviceId = serviceId;
         this.appointmentDate = appointmentDate;
         this.appointmentTime = appointmentTime;
         this.notes = notes;
         this.status = status;
-        this.createdBy = createdBy;
     }
 
-    public long getId() { return id; }
-    public void setId(long id) { this.id = id; }
+    public int getAppointmentId() { return appointmentId; }
+    public void setAppointmentId(int appointmentId) { this.appointmentId = appointmentId; }
 
-    public String getPatientName() { return patientName; }
-    public void setPatientName(String patientName) { this.patientName = patientName; }
+    public int getPatientId() { return patientId; }
+    public void setPatientId(int patientId) { this.patientId = patientId; }
 
-    public String getDoctorName() { return doctorName; }
-    public void setDoctorName(String doctorName) { this.doctorName = doctorName; }
+    public int getDentistId() { return dentistId; }
+    public void setDentistId(int dentistId) { this.dentistId = dentistId; }
 
-    public String getBranch() { return branch; }
-    public void setBranch(String branch) { this.branch = branch; }
+    public int getRoomId() { return roomId; }
+    public void setRoomId(int roomId) { this.roomId = roomId; }
 
-    public LocalDate getAppointmentDate() { return appointmentDate; }
-    public void setAppointmentDate(LocalDate appointmentDate) { this.appointmentDate = appointmentDate; }
+    public int getServiceId() { return serviceId; }
+    public void setServiceId(int serviceId) { this.serviceId = serviceId; }
 
-    public String getAppointmentTime() { return appointmentTime; }
-    public void setAppointmentTime(String appointmentTime) { this.appointmentTime = appointmentTime; }
+    public Date getAppointmentDate() { return appointmentDate; }
+    public void setAppointmentDate(Date appointmentDate) { this.appointmentDate = appointmentDate; }
+
+    public Time getAppointmentTime() { return appointmentTime; }
+    public void setAppointmentTime(Time appointmentTime) { this.appointmentTime = appointmentTime; }
 
     public String getNotes() { return notes; }
     public void setNotes(String notes) { this.notes = notes; }
@@ -53,6 +59,9 @@ public class Appointment {
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
 
-    public long getCreatedBy() { return createdBy; }
-    public void setCreatedBy(long createdBy) { this.createdBy = createdBy; }
+    public Date getCreatedAt() { return createdAt; }
+    public void setCreatedAt(Date createdAt) { this.createdAt = createdAt; }
+
+    public Date getUpdatedAt() { return updatedAt; }
+    public void setUpdatedAt(Date updatedAt) { this.updatedAt = updatedAt; }
 }

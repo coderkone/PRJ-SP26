@@ -7,7 +7,7 @@ import java.sql.DriverManager;
 public class DBContext {
 
     private static final String URL =
-            "jdbc:sqlserver://localhost:1433;databaseName=DentalClinic;encrypt=true;trustServerCertificate=true";
+            "jdbc:sqlserver://localhost:1433;databaseName=dental;encrypt=true;trustServerCertificate=true";
 
     private static final String USER = "huylq";
     private static final String PASSWORD = "123";

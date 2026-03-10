@@ -1,10 +1,9 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ page import="Model.User" %>
 <%@ page import="Model.Doctor" %>
+<%@ page import="Model.Room" %>
+<%@ page import="Model.Service" %>
 <%@ page import="java.util.List" %>
-<%
-    User user = (User) session.getAttribute("user");
-%>
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -301,33 +300,31 @@
                     <div class="form-group">
                         <label for="patientName">Họ và Tên</label>
                         <input type="text" id="patientName" name="patientName" required placeholder="Nhập họ và tên">
-                        <% if (request.getAttribute("nameError") != null) { %>
-                            <div class="error-message"><%= request.getAttribute("nameError") %></div>
-                        <% } %>
                     </div>
                     <div class="form-group">
                         <label for="phone">Số Điện Thoại</label>
-                        <input type="tel" id="phone" name="phone" required placeholder="Nhập số điện thoại" pattern="[0-9]{10}">
-                        <% if (request.getAttribute("phoneError") != null) { %>
-                            <div class="error-message"><%= request.getAttribute("phoneError") %></div>
-                        <% } %>
+                        <input type="tel" id="phone" name="phone" required placeholder="Nhập số điện thoại" pattern="[0-9+\-\s]{10,}">
                     </div>
                 </div>
 
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="doctorName">Bác Sĩ</label>
-                        <% if (request.getAttribute("doctorError") != null) { %>
-                            <div class="error-message"><%= request.getAttribute("doctorError") %></div>
-                        <% } %>
-                        <select id="doctorName" name="doctorName" required>
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Nhập email (không bắt buộc)">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="dentistId">Bác Sĩ</label>
+                        <select id="dentistId" name="dentistId" required>
                             <option value="">-- Chọn bác sĩ --</option>
                             <%
                                 List<Doctor> doctors = (List<Doctor>) request.getAttribute("doctors");
                                 if (doctors != null && doctors.size() > 0) {
                                     for (Doctor doctor : doctors) {
                             %>
-                            <option value="<%= doctor.getName() %>"><%= doctor.getName() %></option>
+                            <option value="<%= doctor.getId() %>"><%= doctor.getName() %></option>
                             <%
                                     }
                                 }
@@ -335,8 +332,39 @@
                         </select>
                     </div>
                     <div class="form-group">
-                        <label for="branch">Chi Nhánh</label>
-                        <input type="text" id="branch" name="branch" required placeholder="Nhập chi nhánh">
+                        <label for="roomId">Phòng</label>
+                        <select id="roomId" name="roomId" required>
+                            <option value="">-- Chọn phòng --</option>
+                            <%
+                                List<Room> rooms = (List<Room>) request.getAttribute("rooms");
+                                if (rooms != null && rooms.size() > 0) {
+                                    for (Room room : rooms) {
+                            %>
+                            <option value="<%= room.getRoomId() %>"><%= room.getRoomNumber() %> (<%= room.getRoomType() %>)</option>
+                            <%
+                                    }
+                                }
+                            %>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="serviceId">Dịch Vụ</label>
+                        <select id="serviceId" name="serviceId" required>
+                            <option value="">-- Chọn dịch vụ --</option>
+                            <%
+                                List<Service> services = (List<Service>) request.getAttribute("services");
+                                if (services != null && services.size() > 0) {
+                                    for (Service srv : services) {
+                            %>
+                            <option value="<%= srv.getServiceId() %>"><%= srv.getName() %> - <%= srv.getPrice() %>đ</option>
+                            <%
+                                    }
+                                }
+                            %>
+                        </select>
                     </div>
                 </div>
 
@@ -355,25 +383,14 @@
                     <div class="form-group">
                         <label for="notes">Ghi Chú (nếu có)</label>
                         <textarea id="notes" name="notes" placeholder="Nhập ghi chú của bạn..."></textarea>
-                <!-- CAPTCHA -->
-                <div class="captcha-container">
-                    <div class="captcha-checkbox">
-                        <input type="checkbox" id="captcha" required>
-                        <div>
-                            <label for="captcha" style="margin: 0;">Tôi không phải là người máy</label>
-                            <div class="captcha-text">reCAPTCHA</div>
-                        </div>
-                    </div>
-                    <div class="captcha-logo">
-                        <small>Bảo mật - Điều khoản</small>
                     </div>
                 </div>
-</div>
 
-            
-                
+                <!-- CAPTCHA -->
+               
+
                 <!-- Submit Button -->
-                <button type="submit" class="submit-btn">ĐĂNG KỲ</button>
+                <button type="submit" class="submit-btn">ĐĂNG KÝ</button>
             </form>
         </div>
     </main>
@@ -384,3 +401,5 @@
     </footer>
 </body>
 </html>
+
+         

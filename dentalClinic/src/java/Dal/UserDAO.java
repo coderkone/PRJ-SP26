@@ -8,30 +8,28 @@ import java.sql.ResultSet;
 
 public class UserDAO {
 
-    public User get(String email, String passwordHash) throws Exception {
+    public User get(String username, String password) throws Exception {
 
-       String sql = "SELECT id, username, email, password, role, status "
-           + "FROM Users "
-           + "WHERE email = ? "
-           + "AND password = ? "
-           + "AND status = 'ACTIVE'";
+       String sql = "SELECT user_id, username, email, password, role "
+           + "FROM users "
+           + "WHERE username = ? AND password = ?";
 
         try (Connection conn = DBContext.getConnection();
              PreparedStatement stm = conn.prepareStatement(sql)) {
 
-            stm.setString(1, email);
-            stm.setString(2, passwordHash);
+            stm.setString(1, username);
+            stm.setString(2, password);
 
             ResultSet rs = stm.executeQuery();
 
             if (rs.next()) {
                 User user = new User();
 
-                user.setUserId(rs.getInt("id"));
+                user.setUserId(rs.getInt("user_id"));
                 user.setUsername(rs.getString("username"));
                 user.setEmail(rs.getString("email"));
                 user.setPassword(rs.getString("password"));
-                user.setRoleId(rs.getInt("role"));
+                user.setRole(rs.getString("role"));
 
                 return user;
             }
